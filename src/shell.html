@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c111b">
+<meta name="description" content="爷爷让我送把钥匙去前门。怎么一转眼，老爷子就到鸟巢了？一款可以在浏览器里玩的 3D 北京街头小游戏。">
+<title>京城狂飙 · 给爷爷送钥匙</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c71f28' rx='15'/%3E%3Ctext x='8' y='49' font-family='sans-serif' font-weight='900' font-size='48' fill='%23fff8dc'%3E%E4%BA%AC%3C/text%3E%3C/svg%3E">
+<style>/* CSS */</style>
+<!-- NOTICES -->
+</head>
+<body data-mode="loading">
+<svg id="icons" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-2.5 2a14 14 0 0 0 6.5 6.5l2-2.5 5 2v4c-1 3-8.5.4-13.5-4.5S.5 4 4 3Z" fill="currentColor"/><path d="M14 3q6.5 1 7 7m-7-3q2 .3 3 3"/></symbol>
+ <symbol id="key" viewBox="0 0 24 24"><path d="M10 15a6.6 6.6 0 1 1 5-5l-3.2 3.2 1.1 1.2L10 17l-1-1-2 2 1 1-2 2H3v-3Z"/><circle cx="17" cy="7" r="1.25"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9q2.4 3 0 6m3-9q5 6 0 12"/></symbol>
+ <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 10 5 5m-5 0 5-5"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path stroke-width="3.5" d="m6 5 7 7-7 7m9-14 7 7-7 7"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22C9 18 4 13.8 4 9a8 8 0 1 1 16 0c0 4.8-5 9-8 13Z"/><circle cx="12" cy="9" r="2.6"/></symbol>
+</svg>
+<canvas id="street" aria-label="北京街景"></canvas>
+<div id="vignette"></div>
+<section id="launch" hidden>
+ <div class="splash">
+  <div class="brand">
+   <div class="roman"><i></i> BEIJING RUSH</div>
+   <h1>京城<span>狂飙</span></h1>
+   <svg class="paint" viewBox="0 0 570 50" preserveAspectRatio="none"><path fill="#ed282b" stroke="none" d="M11 10 224 3 164 5 520 1 487 4 557 5 529 8 567 12 519 13 540 16 487 17 516 20 382 24 452 23 121 38 156 32 26 41 51 36 9 37 25 33 1 29 111 21 13 22 19 18 1 17 52 13Z"/></svg>
+  </div>
+  <div class="chapter"><span>第一关</span> 给爷爷送钥匙</div>
+  <p>“大孙子！给我送趟钥匙，前门儿见！”</p>
+  <button class="primary" id="start" data-key="enter"><svg><use href="#phone"/></svg>接听来电<kbd>Enter</kbd><svg class="chevron"><use href="#arrow"/></svg></button>
+ </div>
+ <div id="place"><svg><use href="#pin"/></svg>东城 · 前门大街</div>
+</section>
+<div id="hud" hidden>
+ <div id="mission">
+  <div id="stage"><b id="station"></b><span id="progress"></span></div>
+  <div id="goal"></div><div id="route"></div>
+ </div>
+ <div id="meter"><span class="coin">京</span><b id="total">0</b><small>/12</small><time id="time">00:00</time></div>
+</div>
+<div id="tools" hidden>
+ <button data-key="mute" aria-label="静音（M）" title="静音（M）"><svg><use id="speaker" href="#sound"/></svg></button>
+ <button id="full" data-key="full" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+ <button id="pause" data-key="pause" aria-label="暂停（Esc）" title="暂停（Esc）" hidden><svg><use href="#pauseIcon"/></svg></button>
+</div>
+<div id="marker" hidden><span></span><b></b></div>
+<div id="notice" role="status" hidden></div>
+<canvas id="radar" width="288" height="288" hidden></canvas>
+<div id="speech" aria-live="polite" hidden><b></b><span></span></div>
+<div id="controls" hidden>
+ <div id="stick"><span></span></div>
+ <div id="keys"><button data-hold="up">W</button><button data-hold="left">A</button><button data-hold="down">S</button><button data-hold="right">D</button></div>
+ <button id="sprint" class="secondary" data-hold="run"><kbd>Shift</kbd> 奔跑</button>
+ <div id="pedals">
+  <button class="secondary" data-hold="brake"><kbd>S</kbd> 刹车</button>
+  <button class="primary" data-hold="up"><kbd>W</kbd> 油门</button>
+ </div>
+</div>
+<div id="road" hidden><b id="speed"></b> km/h <span></span><div><i></i></div></div>
+<div id="timing" hidden>指针进入绿区时接毽子<div><i></i><b></b></div></div>
+<div id="dance" hidden><b></b><div></div></div>
+<button class="primary" id="use" hidden></button>
+<div id="options" hidden><strong></strong><div></div></div>
+<section id="travel" hidden><div><span></span><b></b><i></i></div></section>
+<section id="overlay" hidden>
+ <article id="pauseMenu" hidden>
+  <small>BEIJING RUSH</small><h2>歇会儿</h2>
+  <p id="manual"></p>
+  <button data-key="pause" class="primary">继续游戏<kbd>Esc</kbd><svg class="chevron"><use href="#arrow"/></svg></button>
+  <button data-key="restart" class="text">从头再来</button>
+ </article>
+ <article id="finish" hidden>
+  <small>第一关  /  给爷爷送钥匙</small>
+  <h2>任务完成！</h2>
+  <p id="summary"></p><p id="medals"></p>
+  <button data-key="enter" class="primary">再跑一趟<kbd>Enter</kbd><svg class="chevron"><use href="#arrow"/></svg></button>
+ </article>
+</section>
+<div id="boot"><b>京城狂飙</b><span>正在准备前门大街…</span><i></i></div>
+<script>/* SCRIPT */</script>
+</body></html>
