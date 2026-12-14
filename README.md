@@ -1,6 +1,6 @@
 # 京城狂飙 · 给爷爷送钥匙
 
-**[点这里直接玩第一关](https://zengziyu1312007-rgb.github.io/beijing-rush/)**　｜　[下载单文件离线版](https://github.com/zengziyu1312007-rgb/beijing-rush/raw/refs/heads/main/docs/index.html)
+**[点这里直接玩第一关](https://zengziyu1312007-rgb.github.io/beijing-rush/)**　｜　[下载单文件离线版](https://github.com/zengziyu1312007-rgb/beijing-rush/releases/download/v1.0.0/beijing-rush.html)
 
 [![京城狂飙，第一关，给爷爷送钥匙。点击接听来电。](preview.jpg)](https://zengziyu1312007-rgb.github.io/beijing-rush/)
 
@@ -24,7 +24,7 @@
 | 跟跳 | 按亮起的方向键 | 按亮起的箭头 |
 | 暂停、静音 | Esc 或 P 暂停，M 静音 | 点右上角图标 |
 
-使用支持 WebGL 2 的浏览器，打开图形加速。手机可横屏或竖屏玩。游戏不需要登录，最高分保存在本机浏览器。离线版只需把 `docs/index.html` 保存到电脑，用浏览器打开。页面内含模型、贴图、配音和音乐逻辑，运行时无需访问外部资源。
+使用支持 WebGL 2 的浏览器，打开图形加速。手机可横屏或竖屏玩。游戏不需要登录，最高分保存在本机浏览器。离线游玩时，下载上方的 `beijing-rush.html`，或从源码中取出 `docs/index.html`，在电脑上用浏览器打开。页面内含模型、贴图、配音和音乐逻辑，运行时无需访问外部资源。
 
 ## 在本地开发
 
